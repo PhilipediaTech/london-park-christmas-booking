@@ -55,6 +55,35 @@ $totalRevenue = array_sum(array_column(array_filter($bookings, fn($b) => $b['boo
 $totalTickets = array_sum(array_column($bookings, 'total_tickets'));
 ?>
 
+<!-- Photo Modal -->
+<div id="photoModal" style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.9);">
+    <span onclick="closePhotoModal()" style="position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer;">&times;</span>
+    <div style="margin: auto; display: block; width: 80%; max-width: 700px; padding: 50px 0; text-align: center;">
+        <img id="modalImage" src="" alt="Adult Photo" style="width: 100%; max-width: 500px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        <p id="modalCaption" style="color: #ccc; padding: 10px 0; font-size: 1.2rem;"></p>
+    </div>
+</div>
+
+<script>
+function showPhotoModal(imageSrc, customerName) {
+    document.getElementById('photoModal').style.display = 'block';
+    document.getElementById('modalImage').src = imageSrc;
+    document.getElementById('modalCaption').textContent = 'Adult Photo: ' + customerName;
+}
+
+function closePhotoModal() {
+    document.getElementById('photoModal').style.display = 'none';
+}
+
+// Close modal when clicking outside the image
+window.onclick = function(event) {
+    const modal = document.getElementById('photoModal');
+    if (event.target == modal) {
+        closePhotoModal();
+    }
+}
+</script>
+
 <!-- Page Header -->
 <section class="hero" style="padding: 40px 20px;">
     <div class="container">
@@ -148,7 +177,8 @@ $totalTickets = array_sum(array_column($bookings, 'total_tickets'));
                                 <th>Tickets</th>
                                 <th>Amount</th>
                                 <th>Status</th>
-                                <th>Booked On</th>
+                                <th>Photo</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -183,9 +213,23 @@ $totalTickets = array_sum(array_column($bookings, 'total_tickets'));
                                         <span class="badge <?php echo $statusClass; ?>">
                                             <?php echo ucfirst($booking['booking_status']); ?>
                                         </span>
+                                    </td>
+                                    <td style="text-align: center;">
                                         <?php if ($booking['adult_photo']): ?>
-                                            <br><small>📷 Photo on file</small>
+                                            <img src="<?php echo SITE_URL; ?>/uploads/photos/<?php echo sanitize($booking['adult_photo']); ?>" 
+                                                 alt="Adult Photo" 
+                                                 style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px; cursor: pointer; border: 2px solid #ddd;"
+                                                 onclick="showPhotoModal('<?php echo SITE_URL; ?>/uploads/photos/<?php echo sanitize($booking['adult_photo']); ?>', '<?php echo sanitize($booking['first_name'] . ' ' . $booking['last_name']); ?>')">
+                                        <?php else: ?>
+                                            <span style="color: #999;">No photo</span>
                                         <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <a href="<?php echo SITE_URL; ?>/admin/view_booking.php?id=<?php echo $booking['booking_id']; ?>" 
+                                           class="btn btn-sm btn-primary" 
+                                           style="font-size: 0.85rem; padding: 5px 12px;">
+                                            👁️ View
+                                        </a>
                                     </td>
                                     <td>
                                         <?php echo formatDate($booking['booking_date']); ?>

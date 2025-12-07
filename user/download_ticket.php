@@ -114,6 +114,31 @@ $qrCodeUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . 
             background: #f9f9f9;
             border-radius: 15px;
         }
+        .ticket-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+        .ticket-photo {
+            text-align: center;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+        }
+        .ticket-photo img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #165b33;
+        }
+        .ticket-photo p {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: bold;
+        }
         .ticket-qr img {
             width: 150px;
             height: 150px;
@@ -237,10 +262,19 @@ $qrCodeUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . 
                 </div>
             </div>
             
-            <div class="ticket-qr">
-                <img src="<?php echo $qrCodeUrl; ?>" alt="QR Code">
-                <p>Scan at entry</p>
-                <p style="font-weight: bold; margin-top: 5px;"><?php echo $booking['booking_reference']; ?></p>
+            <div class="ticket-right">
+                <div class="ticket-qr">
+                    <img src="<?php echo $qrCodeUrl; ?>" alt="QR Code">
+                    <p>Scan at entry</p>
+                    <p style="font-weight: bold; margin-top: 5px;"><?php echo $booking['booking_reference']; ?></p>
+                </div>
+                
+                <?php if ($booking['adult_photo']): ?>
+                <div class="ticket-photo">
+                    <img src="<?php echo SITE_URL; ?>/uploads/photos/<?php echo sanitize($booking['adult_photo']); ?>" alt="Adult Photo">
+                    <p>Adult Photo<br>for Identification</p>
+                </div>
+                <?php endif; ?>
             </div>
         </div>
         
