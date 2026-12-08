@@ -28,9 +28,19 @@ final class Sessions implements \SessionHandlerInterface, \SessionUpdateTimestam
         return hash('sha256', $id);
     }
 
+    /** PHP checks the id and then reads the session, so the check keeps what it found. */
+    private array $found = [];
+
+    private function find(string $id): ?string
+    {
+        return $this->db->value('SELECT data FROM web_sessions WHERE id = ? AND expires_at > ?', [self::key($id), now()]);
+    }
+
     public function read(string $id): string
     {
-        return (string) $this->db->value('SELECT data FROM web_sessions WHERE id = ? AND expires_at > ?', [self::key($id), now()]);
+        $data = array_key_exists($id, $this->found) ? $this->found[$id] : $this->find($id);
+        unset($this->found[$id]);
+        return (string) $data;
     }
 
     public function write(string $id, string $data): bool
@@ -57,7 +67,7 @@ final class Sessions implements \SessionHandlerInterface, \SessionUpdateTimestam
 
     public function validateId(string $id): bool
     {
-        return $this->db->value('SELECT 1 FROM web_sessions WHERE id = ? AND expires_at > ?', [self::key($id), now()]) !== null;
+        return ($this->found[$id] = $this->find($id)) !== null;
     }
 
     public function updateTimestamp(string $id, string $data): bool

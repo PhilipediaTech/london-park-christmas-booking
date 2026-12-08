@@ -25,11 +25,11 @@ final class Visitor
              GROUP BY e.id ORDER BY next_at, e.id',
             [$this->web->site(), now()],
         );
-        $this->web->page('home', ['title' => '', 'events' => $events, 'soon' => array_slice($this->shows(), 0, 7)]);
+        $this->web->page('home', ['title' => '', 'events' => $events, 'soon' => $this->shows(limit: 7)]);
     }
 
     /** Dates on sale, with how many seats are left. */
-    private function shows(?int $eventId = null): array
+    private function shows(?int $eventId = null, int $limit = 80): array
     {
         $shows = $this->db->all(
             "SELECT p.id, p.starts_at, e.slug, e.title, e.venue, e.layout,
@@ -37,7 +37,7 @@ final class Visitor
                      AND t.live = 1 AND (b.status = 'confirmed' OR b.held_until >= ?)) AS sold
              FROM performances p JOIN events e ON e.id = p.event_id
              WHERE e.site_id = ? AND e.is_active = 1 AND p.starts_at > ? AND p.cancelled_at IS NULL"
-            . ($eventId ? ' AND e.id = ?' : '') . ' ORDER BY p.starts_at, p.id LIMIT 80',
+            . ($eventId ? ' AND e.id = ?' : '') . ' ORDER BY p.starts_at, p.id LIMIT ' . $limit,
             [now(), $this->web->site(), now(), ...($eventId ? [$eventId] : [])],
         );
         foreach ($shows as &$show) {

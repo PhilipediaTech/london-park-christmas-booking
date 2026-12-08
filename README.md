@@ -2,7 +2,7 @@
 
 Book seats for a Christmas season at an imaginary London park: pick exact seats on a plan, pay with a test card, and get QR tickets that staff scan at the gate.
 
-Plain PHP and MySQL. No framework, no packages, no build step.
+Plain PHP and MySQL, with no framework and no PHP packages. The 3D park and the view from each seat are built with Three.js.
 
 ![The home page](docs/home.webp)
 
@@ -21,6 +21,8 @@ Press **Try it as a visitor** or **Try it as staff** on the home page. You get a
 
 ![Choosing seats](docs/seats.webp)
 
+The home page is a little 3D park you can turn, with a working train, a carousel and a lake. When choosing seats, **See the view in 3D** shows the stage, lake or train window from that exact seat, with the sold seats around you filled.
+
 ## How the hard parts work
 
 **A seat cannot be sold twice.** Each sold seat is a row in `tickets`, with `live = 1` while taken and `NULL` once given back. The unique key `(performance_id, seat, live)` makes the database refuse a second sale. MySQL ignores `NULL`s in a unique key, so history stays. A test has six processes ask for the same seats at the same instant and checks that exactly one gets them.
@@ -32,6 +34,8 @@ Press **Try it as a visitor** or **Try it as staff** on the home page. You get a
 **Every demo is separate.** Each visitor gets a row in `sites`, and all data belongs to one. Deleting the row deletes everything.
 
 **It never goes out of date.** Dates are worked out from the calendar, and next Christmas goes on sale every 15 December.
+
+**The 3D costs nothing until it is wanted.** It loads after the page is ready (about 150 KB), lowers its resolution on slow devices, and stops when out of sight. Anyone who prefers less motion, saves data or has no 3D support gets a photo instead.
 
 Passwords are hashed, forms carry CSRF tokens, sign-in is rate limited, sessions are stored hashed, and a content security policy blocks inline scripts. The QR codes are drawn by [`src/Qr.php`](src/Qr.php), written from scratch.
 
@@ -50,6 +54,14 @@ The database and tables are made on the first visit. To give yourself the staff 
 
 ```sh
 TEST_DATABASE_URL=mysql://root@127.0.0.1:3306/park_test php tests/run.php
+```
+
+## Change the 3D scenes
+
+They live in `scene/`. The built files are kept in `public/assets/3d`, so nothing needs building to run the app.
+
+```sh
+cd scene && npm install && npm run build
 ```
 
 ## Put it online

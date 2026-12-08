@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "The 3D scenes. Run `npm install && npm run build` here after changing them.",
+  "scripts": {
+    "build": "esbuild park.js view.js --bundle --splitting --format=esm --minify --target=es2022 --outdir=../public/assets/3d --entry-names=[name] --chunk-names=shared-[hash] --legal-comments=eof"
+  },
+  "devDependencies": { "esbuild": "0.27.2", "three": "0.182.0" }
+}

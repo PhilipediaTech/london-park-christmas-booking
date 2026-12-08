@@ -1,5 +1,5 @@
 <article class="event">
-  <img class="event-art" src="<?= asset('posters/' . $event['poster'] . '.svg') ?>" alt="" width="400" height="300">
+  <img class="event-art" src="<?= asset('posters/' . $event['poster'] . '.svg') ?>" alt="" width="400" height="300" style="view-transition-name:event-<?= (int) $event['id'] ?>">
   <div class="event-text">
     <p class="crumb"><a href="/#whats-on">What’s on</a></p>
     <h1><?= e($event['title']) ?></h1>

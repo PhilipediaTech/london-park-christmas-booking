@@ -19,6 +19,8 @@ $isHere = fn ($path) => $here === $path || (!in_array($path, ['/', '/staff'], tr
 <meta property="og:title" content="<?= e($title ?: 'Christmas at London Community Park') ?>">
 <meta property="og:description" content="<?= e($about ?? 'Pick your exact seats, pay and get your tickets in under a minute.') ?>">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://<?= e($_SERVER['HTTP_HOST'] ?? '') ?>/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="<?= asset('icon.svg') ?>" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= asset('app.css') ?>">

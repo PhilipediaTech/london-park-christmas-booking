@@ -1,5 +1,8 @@
 <?php $bleed = true; ?>
-<section class="hero"><div class="wrap">
+<section class="hero" data-park="<?= asset('3d/park.js') ?>">
+  <canvas aria-hidden="true"></canvas>
+  <img src="<?= asset('img/park.webp') ?>" srcset="<?= asset('img/park-720.webp') ?> 720w, <?= asset('img/park.webp') ?> 1280w" sizes="(min-width: 960px) 50vw, 100vw" width="1280" height="1280" alt="A lit Christmas tree and market stalls in the park at night" fetchpriority="high">
+  <div class="wrap">
   <div class="hero-text">
     <h1>Christmas at the&nbsp;park</h1>
     <p>Carols, a steam train, reindeer and a lake full of lanterns. Pick your exact seats and have your tickets in a minute.</p>
@@ -12,8 +15,14 @@
     </form>
     <?php endif ?>
   </div>
-  <img src="<?= asset('img/park.webp') ?>" srcset="<?= asset('img/park-720.webp') ?> 720w, <?= asset('img/park.webp') ?> 1280w" sizes="(min-width: 860px) 50vw, 100vw" width="1280" height="1280" alt="A lit Christmas tree and market stalls in the park at night" fetchpriority="high">
-</div></section>
+  </div>
+  <nav class="pins" aria-label="Explore the park">
+    <?php $seen = []; foreach ($events as $event): if (isset($seen[$event['poster']])) { continue; } $seen[$event['poster']] = true; ?>
+    <a data-spot="<?= e($event['poster']) ?>" href="/events/<?= e($event['slug']) ?>"><span><?= e($event['title']) ?></span></a>
+    <?php endforeach ?>
+  </nav>
+  <button class="pause" type="button" data-pause hidden>Pause</button>
+</section>
 
 <section class="wrap" id="whats-on">
   <h2>What’s on</h2>
@@ -21,7 +30,7 @@
   <div class="posters">
     <?php foreach ($events as $event): ?>
     <a class="poster" href="/events/<?= e($event['slug']) ?>">
-      <img src="<?= asset('posters/' . $event['poster'] . '.svg') ?>" alt="" width="400" height="300" loading="lazy">
+      <img src="<?= asset('posters/' . $event['poster'] . '.svg') ?>" alt="" width="400" height="300" loading="lazy" style="view-transition-name:event-<?= (int) $event['id'] ?>">
       <div>
         <h3><?= e($event['title']) ?></h3>
         <p><?= e($event['summary']) ?></p>

@@ -5,7 +5,7 @@
 <?php if ($live): ?>
   <p class="row no-print"><button class="button" data-print hidden>Print or save as PDF</button> <a class="button ghost" href="/bookings/<?= e($booking['reference']) ?>/calendar">Add to calendar</a></p>
   <p class="no-print">Show one code per person at the gate. Booking reference <strong><?= e($booking['reference']) ?></strong>.</p>
-  <div class="tickets">
+  <div class="tickets<?= $fresh ? ' fresh' : '' ?>">
     <?php foreach ($booking['tickets'] as $t): ?>
     <article class="ticket <?= $t['checked_in_at'] ? 'used' : '' ?>">
       <div class="ticket-main">
