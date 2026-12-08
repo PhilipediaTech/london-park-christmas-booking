@@ -15,10 +15,6 @@ final class Photo
             return Demo::samplePhoto();
         }
         // The page shrinks photos first, which also strips where they were taken.
-        $sent = $_POST['photo_data'] ?? '';
-        if (is_string($sent) && str_starts_with($sent, 'data:image/jpeg;base64,')) {
-            return self::check((string) base64_decode(substr($sent, 23), true));
-        }
         $file = $_FILES['photo'] ?? null;
         if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
             return null;

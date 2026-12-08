@@ -143,13 +143,13 @@ function photo(field) {
       canvas.width = Math.round(picture.width * scale);
       canvas.height = Math.round(picture.height * scale);
       canvas.getContext('2d').drawImage(picture, 0, 0, canvas.width, canvas.height);
-      const data = canvas.toDataURL('image/jpeg', 0.85);
-      $('[name=photo_data]', field).value = data;
+      const small = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85));
+      const files = new DataTransfer();
+      files.items.add(new File([small], 'photo.jpg', { type: 'image/jpeg' }));
+      input.files = files.files;
       const preview = $('[data-preview]', field);
-      preview.src = data;
+      preview.src = URL.createObjectURL(small);
       preview.hidden = false;
-      input.disabled = true; // send the small one only
-      setTimeout(() => { input.disabled = false; input.removeAttribute('name'); });
     } catch {
       // Not a picture: the server will explain.
     }

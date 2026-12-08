@@ -11,7 +11,6 @@
       <div data-own<?= $web->isDemo() ? ' hidden' : '' ?>>
         <label for="photo">Photo of their face</label>
         <input id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
-        <input type="hidden" name="photo_data">
         <img alt="Your photo" hidden data-preview>
       </div>
     </fieldset>
