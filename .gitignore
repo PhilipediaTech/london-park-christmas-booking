@@ -1,0 +1,4 @@
+.env
+.vercel
+/uploads/
+node_modules/

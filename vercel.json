@@ -1,0 +1,8 @@
+{
+  "functions": { "api/index.php": { "runtime": "vercel-php@0.8.0", "maxDuration": 30 } },
+  "regions": ["fra1"],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ],
+  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/api/index.php" }]
+}
